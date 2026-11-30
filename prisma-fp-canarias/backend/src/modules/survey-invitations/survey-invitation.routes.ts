@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { SurveyInvitationController } from "./survey-invitation.controller.js";
 import { bearerAuth } from "../../middlewares/bearer-auth.middleware.js";
+import { authorize } from "../rbac/authorize.middleware.js";
 
 const router = Router();
 
@@ -9,20 +10,20 @@ router.get("/token/:token", SurveyInvitationController.getByToken);
 
 router.use(bearerAuth);
 
-router.get("/", SurveyInvitationController.getAll);
+router.get("/", authorize('survey-invitation:read'), SurveyInvitationController.getAll);
 
-router.get("/eagerly", SurveyInvitationController.getAllEagerly);
+router.get("/eagerly", authorize('survey-invitation:read'), SurveyInvitationController.getAllEagerly);
 
-router.get("/eagerly/:id", SurveyInvitationController.getEagerlyById);
+router.get("/eagerly/:id", authorize('survey-invitation:read'), SurveyInvitationController.getEagerlyById);
 
-router.get("/:id", SurveyInvitationController.getById);
+router.get("/:id", authorize('survey-invitation:read'), SurveyInvitationController.getById);
 
-router.post("/", SurveyInvitationController.create);
+router.post("/", authorize('survey-invitation:create'), SurveyInvitationController.create);
 
-router.post("/batch", SurveyInvitationController.createBatch);
+router.post("/batch", authorize('survey-invitation:create'), SurveyInvitationController.createBatch);
 
-router.put("/:id", SurveyInvitationController.update);
+router.put("/:id", authorize('survey-invitation:update'), SurveyInvitationController.update);
 
-router.delete("/:id", SurveyInvitationController.delete);
+router.delete("/:id", authorize('survey-invitation:delete'), SurveyInvitationController.delete);
 
 export default router;
