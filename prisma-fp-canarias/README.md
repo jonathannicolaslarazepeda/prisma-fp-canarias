@@ -160,7 +160,35 @@ The supported CRUD actions are:
 
 Restricted permissions require additional authorization checks because RBAC alone does not enforce resource ownership or assignment restrictions.
 
-#### Academic Administration
+
+#### Access and Administration  - Jonathan Lara
+
+The access and administration module manages users, roles, permissions, and the relationships between users and roles, and between roles and permissions.
+
+| Permission | Administrator IT | User | Tutor | Administrator College |
+| --- | :---: | :---: | :---: | :---: |
+| `user:read` | ✅ | ✅ | ✅ | ✅ |
+| `user:create` | ✅ | ❌ | ✅ | ❌ |
+| `user:update` | ✅ | ✅ | ✅ | ❌ |
+| `user:delete` | ✅ | ❌ | ✅ | ❌ |
+| `role:read` | ✅ | ✅ | ✅ | ✅ |
+| `role:create` | ✅ | ❌ | ❌ | ❌ |
+| `role:update` | ✅ | ❌ | ❌ | ❌ |
+| `role:delete` | ✅ | ❌ | ❌ | ❌ |
+| `permission:read` | ✅ | ✅ | ✅ | ✅ |
+| `permission:create` | ✅ | ❌ | ❌ | ❌ |
+| `permission:update` | ✅ | ❌ | ❌ | ❌ |
+| `permission:delete` | ✅ | ❌ | ❌ | ❌ |
+| `role-permission:read` | ✅ | ✅ | ✅ | ✅ |
+| `role-permission:create` | ✅ | ❌ | ❌ | ❌ |
+| `role-permission:update` | ✅ | ❌ | ❌ | ❌ |
+| `role-permission:delete` | ✅ | ❌ | ❌ | ❌ |
+| `role-user:read` | ✅ | ✅ | ✅ | ✅ |
+| `role-user:create` | ✅ | ❌ | ❌ | ❌ |
+| `role-user:update` | ✅ | ❌ | ❌ | ❌ |
+| `role-user:delete` | ✅ | ❌ | ❌ | ❌ |
+
+#### Academic Administration - Victor Manuel García
 
 The academic administration module includes educational centers, academic years, professional families, training programs, tutor assignments, and student enrollments.
 
