@@ -1,23 +1,24 @@
 import { Router } from "express";
 import { SurveyQuestionController } from "./survey-question.controller.js";
 import { bearerAuth } from "../../middlewares/bearer-auth.middleware.js";
+import { authorize } from "../rbac/authorize.middleware.js";
 
 const router = Router();
 
 router.use(bearerAuth);
 
-router.get("/", SurveyQuestionController.getAll);
+router.get("/", authorize('survey-question:read'), SurveyQuestionController.getAll);
 
-router.get("/eagerly", SurveyQuestionController.getAllEagerly);
+router.get("/eagerly", authorize('survey-question:read'), SurveyQuestionController.getAllEagerly);
 
-router.get("/eagerly/:id", SurveyQuestionController.getEagerlyById);
+router.get("/eagerly/:id", authorize('survey-question:read'), SurveyQuestionController.getEagerlyById);
 
-router.get("/:id", SurveyQuestionController.getById);
+router.get("/:id", authorize('survey-question:read'), SurveyQuestionController.getById);
 
-router.post("/", SurveyQuestionController.create);
+router.post("/", authorize('survey-question:create'), SurveyQuestionController.create);
 
-router.put("/:id", SurveyQuestionController.update);
+router.put("/:id", authorize('survey-question:update'), SurveyQuestionController.update);
 
-router.delete("/:id", SurveyQuestionController.delete);
+router.delete("/:id", authorize('survey-question:delete'), SurveyQuestionController.delete);
 
 export default router;
