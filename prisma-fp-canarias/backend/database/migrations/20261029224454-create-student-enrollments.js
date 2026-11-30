@@ -12,10 +12,18 @@ module.exports = {
       student_id: {
         type: Sequelize.INTEGER.UNSIGNED,
         allowNull: false,
+        references: {
+          model: "training_programs",
+          key: "id"
+        }
       },
       program_id: {
         type: Sequelize.INTEGER.UNSIGNED,
         allowNull: false,
+        references: {
+          model: "academic_years",
+          key: "id"
+        }
       },
       academic_year_id: {
         type: Sequelize.INTEGER.UNSIGNED,

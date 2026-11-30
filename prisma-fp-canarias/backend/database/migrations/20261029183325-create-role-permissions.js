@@ -14,16 +14,25 @@ module.exports = {
       role_id: {
         type: Sequelize.INTEGER.UNSIGNED,
         allowNull: false,
+        references: {
+          model: "roles",
+          key: "id"
+        }
       },
 
       permission_id: {
         type: Sequelize.INTEGER.UNSIGNED,
         allowNull: false,
+        references: {
+          model: "permissions",
+          key: "id"
+        }
       },
       assigned_at: { type: Sequelize.DATE },
-  })},
+    })
+  },
 
-      async down(queryInterface, Sequelize) {
-      await queryInterface.dropTable('role_permissions');
-    }
+  async down(queryInterface, Sequelize) {
+    await queryInterface.dropTable('role_permissions');
+  }
 };

@@ -12,10 +12,18 @@ module.exports = {
       family_id: {
         type: Sequelize.INTEGER.UNSIGNED,
         allowNull: false,
+        references: {
+          model: "professional_families",
+          key: "id"
+        }
       },
       center_id: {
         type: Sequelize.INTEGER.UNSIGNED,
         allowNull: false,
+        references: {
+          model: "educational_centers",
+          key: "id"
+        }
       },
       name: {
         type: Sequelize.STRING(150),
@@ -34,8 +42,8 @@ module.exports = {
         allowNull: false,
         defaultValue: true,
       },
-        created_at: { type: Sequelize.DATE },
-        updated_at: { type: Sequelize.DATE }
+      created_at: { type: Sequelize.DATE },
+      updated_at: { type: Sequelize.DATE }
     })
   },
 
