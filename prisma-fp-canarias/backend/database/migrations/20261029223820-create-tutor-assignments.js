@@ -15,11 +15,18 @@ module.exports = {
       },
       program_id: {
         type: Sequelize.INTEGER.UNSIGNED,
-        allowNull: false,
+        allowNull: false, references: {
+          model: "training_programs",
+          key: "id"
+        }
       },
       academic_year_id: {
         type: Sequelize.INTEGER.UNSIGNED,
         allowNull: false,
+        references: {
+          model: "academic_years",
+          key: "id"
+        }
       },
       assigned_at: {
         type: Sequelize.DATE,
