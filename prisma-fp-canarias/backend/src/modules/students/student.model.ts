@@ -7,6 +7,7 @@ import {
 } from "sequelize";
 
 import { sequelize } from "../../config/database.js";
+import { StudentSkill } from "../student-skills/student-skill.model.js";
 
 export class Student extends Model<
   InferAttributes<Student>,
@@ -31,6 +32,7 @@ export class Student extends Model<
   declare createdAt: CreationOptional<Date>;
 
   declare updatedAt: CreationOptional<Date>;
+
 }
 
 Student.init(

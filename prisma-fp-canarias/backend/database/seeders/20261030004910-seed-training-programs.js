@@ -12,6 +12,15 @@ module.exports = {
         code: 'FARMACIA',
         level: 'Grado Medio',
         is_active: true
+      },
+      {
+        id: 2,
+        family_id: 1,
+        center_id: 1,
+        name: 'Emergencias Sanitarias',
+        code: 'EMERGENCIAS',
+        level: 'Grado Medio',
+        is_active: true
       }
     ], {});
 
@@ -29,7 +38,7 @@ module.exports = {
   async down(queryInterface, Sequelize) {
     await queryInterface.bulkDelete(
       'training_programs',
-      { id: 1 },
+      { id: 1, id: 2 },
       {}
     );
   }

@@ -47,7 +47,7 @@ router.use("/academic-years", academicYearRoutes);
 router.use("/professional-families", professionalFamilyRoutes);
 router.use("/training-programs", trainingProgramRoutes);
 router.use("/tutor-assignments", tutorAssignmentRoutes);
-router.use("/students-enrollments", studentEnrollmentRoutes);
+router.use("/student-enrollments", studentEnrollmentRoutes);
 router.use("/students", studentRoutes);
 router.use("/skills", skillRoutes);
 router.use("/student-skills", studentSkillRoutes);

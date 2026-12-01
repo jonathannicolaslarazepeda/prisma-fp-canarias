@@ -13,7 +13,7 @@ module.exports = {
         type: Sequelize.INTEGER.UNSIGNED,
         allowNull: false,
         references: {
-          model: "training_programs",
+          model: "students",
           key: "id"
         }
       },
@@ -21,13 +21,17 @@ module.exports = {
         type: Sequelize.INTEGER.UNSIGNED,
         allowNull: false,
         references: {
-          model: "academic_years",
+          model: "training_programs",
           key: "id"
         }
       },
       academic_year_id: {
         type: Sequelize.INTEGER.UNSIGNED,
         allowNull: false,
+        references: {
+          model: "academic_years",
+          key: "id"
+        }
       },
       enrollment_date: {
         type: Sequelize.DATEONLY,
