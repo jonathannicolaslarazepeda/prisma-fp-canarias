@@ -72,8 +72,8 @@ export class AuthService {
 
       await RoleUser.create(
         {
-          userID: user.id,
-          roleID: userRole.id
+          userId: user.id,
+          roleId: userRole.id
         },
         { transaction }
       );

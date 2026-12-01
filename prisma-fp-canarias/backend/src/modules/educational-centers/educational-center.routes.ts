@@ -17,4 +17,7 @@ router.put("/:id", authorize('educational-center:update'), educationalCenterCont
 
 router.delete("/:id", authorize('educational-center:delete'), educationalCenterController.delete);
 
+// router.get("/modified-after/:date", authorize("educational-center:read"), educationalCenterController.findModifiedAfter);
+
 export default router;
+
