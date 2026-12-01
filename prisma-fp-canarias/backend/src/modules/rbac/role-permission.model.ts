@@ -45,6 +45,6 @@ RolePermission.init(
 
     tableName: "role_permissions",
 
-    timestamps: true,
+    timestamps: false,
   }
 );  

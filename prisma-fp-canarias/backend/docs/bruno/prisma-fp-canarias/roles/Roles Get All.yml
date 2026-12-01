@@ -8,7 +8,7 @@ http:
   url: http://localhost:3000/api/roles
   auth:
     type: bearer
-    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTU0NDc1MDksImV4cCI6MTc5NTQ1MTEwOSwiYXVkIjoicHJpc21hLWZwLWNhbmFyaWFzLWNsaWVudCIsImlzcyI6InByaXNtYS1mcC1jYW5hcmlhcy1hcGkiLCJzdWIiOiIyIn0.ulXwjZh3vb94M7uE87o4miSBFpQptBMHGgo6OzHLETI
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTYwODUzOTcsImV4cCI6MTc5NjA4ODk5NywiYXVkIjoicHJpc21hLWZwLWNhbmFyaWFzLWNsaWVudCIsImlzcyI6InByaXNtYS1mcC1jYW5hcmlhcy1hcGkiLCJzdWIiOiIyIn0.K4kHruiEIWL8Jg03Qb8IqlCtHK0z-E_jgExlgc2fCuc
 
 settings:
   encodeUrl: true

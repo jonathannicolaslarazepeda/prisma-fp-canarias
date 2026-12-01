@@ -64,6 +64,6 @@ studentEnrollment.init(
     sequelize,
     tableName: "student_enrollments",
     modelName: "studentEnrollment",
-    timestamps: true,
+    timestamps: false,
   }
 );

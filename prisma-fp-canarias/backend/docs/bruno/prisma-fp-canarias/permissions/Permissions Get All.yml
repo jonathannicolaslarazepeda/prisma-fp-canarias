@@ -8,7 +8,7 @@ http:
   url: http://localhost:3000/api/permissions
   auth:
     type: bearer
-    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTU0NDc3NTQsImV4cCI6MTc5NTQ1MTM1NCwiYXVkIjoicHJpc21hLWZwLWNhbmFyaWFzLWNsaWVudCIsImlzcyI6InByaXNtYS1mcC1jYW5hcmlhcy1hcGkiLCJzdWIiOiIxIn0.KfUfppjBxWMHAFV-BW7ARuyhwoXi16KCq4JspvEvUC8
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTYwODUzOTcsImV4cCI6MTc5NjA4ODk5NywiYXVkIjoicHJpc21hLWZwLWNhbmFyaWFzLWNsaWVudCIsImlzcyI6InByaXNtYS1mcC1jYW5hcmlhcy1hcGkiLCJzdWIiOiIyIn0.K4kHruiEIWL8Jg03Qb8IqlCtHK0z-E_jgExlgc2fCuc
 
 settings:
   encodeUrl: true

@@ -13,8 +13,8 @@ InferAttributes<RoleUser>,
 InferCreationAttributes<RoleUser>
 > {
     declare id: CreationOptional<number>;
-    declare roleID: number;
-    declare userID: number;
+    declare roleId: number;
+    declare userId: number;
     declare assignedAt: CreationOptional<Date>;
 }
 
@@ -25,11 +25,11 @@ RoleUser.init(
             primaryKey: true,
             autoIncrement: true
         },
-        roleID: {
+        roleId: {
             type: DataTypes.INTEGER,
             allowNull: false
         },
-        userID: {
+        userId: {
             type: DataTypes.INTEGER,
             allowNull: false
         },
@@ -37,6 +37,6 @@ RoleUser.init(
     },
     {
         sequelize,
-        tableName: "role_users", modelName: "RoleUser", timestamps: true
+        tableName: "role_users", modelName: "RoleUser", timestamps: false
     }
 );
