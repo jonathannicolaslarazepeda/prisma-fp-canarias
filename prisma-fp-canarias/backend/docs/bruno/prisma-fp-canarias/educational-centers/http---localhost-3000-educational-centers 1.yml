@@ -18,7 +18,9 @@ http:
         "is_active": true
       }
 
-  auth: inherit
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTYwODg2MDIsImV4cCI6MTc5NjA5MjIwMiwiYXVkIjoicHJpc21hLWZwLWNhbmFyaWFzLWNsaWVudCIsImlzcyI6InByaXNtYS1mcC1jYW5hcmlhcy1hcGkiLCJzdWIiOiIzIn0.6rY8a8opMPeqYpr_WJOXGxymXHaLRKikjaJe3ae3wjw
 
 settings:
   encodeUrl: true

@@ -32,13 +32,8 @@ module.exports = {
       created_at: now,
       updated_at: now
     },
-    {
-    id: 5,
-      name : 'Examinator',
-      description: 'Examinator role with limitedaccess to the system',
-      created_at: now,
-      updated_at: now
-    }], {});
+    
+], {});
 
     //Synchronous PostgreSQL autoincrement
 
@@ -53,6 +48,6 @@ module.exports = {
   },
 
   async down (queryInterface, Sequelize) {
-    await queryInterface.bulkDelete('roles', { id: [1, 2, 3, 4, 5] });
+    await queryInterface.bulkDelete('roles', { id: [1, 2, 3, 4, ] });
   }
 };

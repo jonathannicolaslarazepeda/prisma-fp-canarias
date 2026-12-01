@@ -154,8 +154,6 @@ module.exports = {
       { id: 111, role_id: 4, permission_id: 90 }, // Consent
       { id: 112, role_id: 4, permission_id: 94 },  // Consent Request
 
-      // Examinator permissions 
-      { id: 113, role_id: 5, permission_id: 21 }, // Educational Center
     ], {});
 
     // Synchronous PostgreSQL autoincrement
