@@ -5,7 +5,7 @@ export class educationalCenterService {
     static async findAll() {
         return educationalCenter.findAll({
             order: [["id", "ASC"]]
-        
+
         });
     }
 
@@ -40,5 +40,16 @@ export class educationalCenterService {
     static async delete(educationalCenter: educationalCenter) {
         await educationalCenter.destroy();
     }
+
+
+    // async findModifiedAfter(date: Date) {
+    //     return await educationalCenter.findAll({
+    //         where: {
+    //             updatedAt: {
+    //                 [Op.gt]: date
+    //             }
+    //         }
+    //     });
+    // }
 
 }

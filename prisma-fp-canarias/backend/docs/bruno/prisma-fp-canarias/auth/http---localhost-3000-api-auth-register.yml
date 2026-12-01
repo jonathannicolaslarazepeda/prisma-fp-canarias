@@ -6,10 +6,17 @@ info:
 http:
   method: POST
   url: http://localhost:3000/api/auth/register
+  body:
+    type: json
+    data: |-
+      {
+          "firstName": "Exam",
+          "lastName": "Test"
+      }
   auth:
     type: basic
-    username: ejemplo@ejemplo.com
-    password: "12345678"
+    username: exam@exam.es
+    password: examen
 
 settings:
   encodeUrl: true

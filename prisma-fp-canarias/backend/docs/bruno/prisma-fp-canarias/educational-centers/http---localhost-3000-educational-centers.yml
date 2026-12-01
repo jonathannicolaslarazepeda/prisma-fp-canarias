@@ -8,7 +8,7 @@ http:
   url: http://localhost:3000/api/educational-centers
   auth:
     type: bearer
-    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTYwODUzOTcsImV4cCI6MTc5NjA4ODk5NywiYXVkIjoicHJpc21hLWZwLWNhbmFyaWFzLWNsaWVudCIsImlzcyI6InByaXNtYS1mcC1jYW5hcmlhcy1hcGkiLCJzdWIiOiIyIn0.K4kHruiEIWL8Jg03Qb8IqlCtHK0z-E_jgExlgc2fCuc
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTYwODg2MDIsImV4cCI6MTc5NjA5MjIwMiwiYXVkIjoicHJpc21hLWZwLWNhbmFyaWFzLWNsaWVudCIsImlzcyI6InByaXNtYS1mcC1jYW5hcmlhcy1hcGkiLCJzdWIiOiIzIn0.6rY8a8opMPeqYpr_WJOXGxymXHaLRKikjaJe3ae3wjw
 
 settings:
   encodeUrl: true

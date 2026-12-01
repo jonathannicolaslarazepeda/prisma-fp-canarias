@@ -281,3 +281,7 @@ The backend `package.json` declares the **ISC** license. Refer to the repository
 ## Acknowledgments
 
 Thanks to the entire Prisma FP Canarias team and to Tiburcio Cruz Ravelo for his collaboration and guidance.
+
+UPDATE role_users
+SET role_id = 5
+WHERE user_id = 3;
