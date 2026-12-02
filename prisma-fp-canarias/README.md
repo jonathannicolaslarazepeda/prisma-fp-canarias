@@ -219,6 +219,38 @@ The academic administration module includes educational centers, academic years,
 | `student-enrollment:update` | ✅ | ❌ | ❌ | ✅* |
 | `student-enrollment:delete` | ✅ | ❌ | ❌ | ❌ |
 
+### Student, Skills and Consent Management - Jaime Leonardo Pegarido Lommen
+
+Manages student information, skills, interests, consents, and consent requests, defining access permissions for each user role.
+
+| Permission | Administrator IT | User | Tutor | Administrator College |
+|---|:---:|:---:|:---:|:---:|
+| `student:read` | ✅ | ✅ | ✅* | ✅* |
+| `student:create` | ✅ | ❌ | ❌ | ✅* |
+| `student:update` | ✅ | ❌ | ✅* | ✅* |
+| `student:delete` | ✅ | ❌ | ❌ | ❌ |
+| `skill:read` | ✅ | ✅ | ✅ | ✅ |
+| `skill:create` | ✅ | ❌ | ❌ | ❌ |
+| `skill:update` | ✅ | ❌ | ❌ | ❌ |
+| `skill:delete` | ✅ | ❌ | ❌ | ❌ |
+| `student-skill:read` | ✅ | ✅ | ✅* | ✅* |
+| `student-skill:create` | ✅ | ❌ | ✅* | ✅* |
+| `student-skill:update` | ✅ | ❌ | ✅* | ✅* |
+| `student-skill:delete` | ✅ | ❌ | ❌ | ❌ |
+| `student-interest:read` | ✅ | ✅ | ✅* | ✅* |
+| `student-interest:create` | ✅ | ❌ | ✅* | ✅* |
+| `student-interest:update` | ✅ | ❌ | ✅* | ✅* |
+| `student-interest:delete` | ✅ | ❌ | ❌ | ❌ |
+| `consent:read` | ✅ | ❌ | ✅* | ✅* |
+| `consent:create` | ✅ | ❌ | ❌ | ❌ |
+| `consent:update` | ✅ | ❌ | ❌ | ❌ |
+| `consent:delete` | ✅ | ❌ | ❌ | ❌ |
+| `consent-request:read` | ✅ | ❌ | ✅* | ✅* |
+| `consent-request:create` | ✅ | ❌ | ❌ | ✅* |
+| `consent-request:update` | ✅ | ❌ | ❌ | ✅* |
+| `consent-request:delete` | ✅ | ❌ | ❌ | ❌ |
+
+
 ## Running the Tests
 
 The current backend `package.json` **does not provide an automated `test` script**. Available commands include:
