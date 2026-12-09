@@ -1,0 +1,18 @@
+info:
+  name: http://localhost:3000/employment-records
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: http://localhost:3000/api/employment-records
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTYwODUzOTcsImV4cCI6MTc5NjA4ODk5NywiYXVkIjoicHJpc21hLWZwLWNhbmFyaWFzLWNsaWVudCIsImlzcyI6InByaXNtYS1mcC1jYW5hcmlhcy1hcGkiLCJzdWIiOiIyIn0.K4kHruiEIWL8Jg03Qb8IqlCtHK0z-E_jgExlgc2fCuc
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

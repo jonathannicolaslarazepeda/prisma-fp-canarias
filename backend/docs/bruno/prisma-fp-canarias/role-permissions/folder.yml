@@ -1,0 +1,7 @@
+info:
+  name: role-permissions
+  type: folder
+  seq: 15
+
+request:
+  auth: inherit

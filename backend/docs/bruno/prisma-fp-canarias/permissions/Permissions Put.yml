@@ -1,0 +1,25 @@
+info:
+  name: Permissions Put
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: http://localhost:3000/api/permissions/1
+  body:
+    type: json
+    data: |
+      {
+       "name": "Permiso Editado",
+        "description" : "Tipo de Permiso Editado"
+      }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTU0NDgyMjcsImV4cCI6MTc5NTQ1MTgyNywiYXVkIjoicHJpc21hLWZwLWNhbmFyaWFzLWNsaWVudCIsImlzcyI6InByaXNtYS1mcC1jYW5hcmlhcy1hcGkiLCJzdWIiOiIxIn0.hJRuEGMjFpyNaD2ml_Bt3JbTbW-wnPs2QAfX00acgvg
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

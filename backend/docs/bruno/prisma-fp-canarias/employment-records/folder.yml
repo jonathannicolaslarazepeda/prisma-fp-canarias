@@ -1,0 +1,7 @@
+info:
+  name: employment-records
+  type: folder
+  seq: 20
+
+request:
+  auth: inherit
