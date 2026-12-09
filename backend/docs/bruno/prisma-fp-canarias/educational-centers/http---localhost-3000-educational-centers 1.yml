@@ -1,0 +1,30 @@
+info:
+  name: http://localhost:3000/educational-centers
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: http://localhost:3000/api/educational-centers
+  body:
+    type: json
+    data: |+
+      
+      {
+        "name": "IES Primero de Mayo",
+        "code": "35009383",
+        "logo_url": "logo.png",
+        "address": "Av. Parque Central, s/n, 35013 Las Palmas de Gran Canaria",
+        "is_active": true
+      }
+
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTYwODg2MDIsImV4cCI6MTc5NjA5MjIwMiwiYXVkIjoicHJpc21hLWZwLWNhbmFyaWFzLWNsaWVudCIsImlzcyI6InByaXNtYS1mcC1jYW5hcmlhcy1hcGkiLCJzdWIiOiIzIn0.6rY8a8opMPeqYpr_WJOXGxymXHaLRKikjaJe3ae3wjw
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

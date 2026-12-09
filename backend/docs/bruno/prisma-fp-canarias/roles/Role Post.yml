@@ -1,0 +1,25 @@
+info:
+  name: Role Post
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: http://localhost:3000/api/roles
+  body:
+    type: json
+    data: |
+      {
+        "name" : "Nuevo Rol",
+        "description" : "Nuevo Tipo de Rol"
+      }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTU0NTA2OTYsImV4cCI6MTc5NTQ1NDI5NiwiYXVkIjoicHJpc21hLWZwLWNhbmFyaWFzLWNsaWVudCIsImlzcyI6InByaXNtYS1mcC1jYW5hcmlhcy1hcGkiLCJzdWIiOiIxIn0.lwKbskhiEMbWFvQFBC__Iq27R_M43KFls-x4fM8R1bA
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
