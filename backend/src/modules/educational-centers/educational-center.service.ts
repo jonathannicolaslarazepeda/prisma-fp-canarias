@@ -41,15 +41,4 @@ export class educationalCenterService {
         await educationalCenter.destroy();
     }
 
-
-    // async findModifiedAfter(date: Date) {
-    //     return await educationalCenter.findAll({
-    //         where: {
-    //             updatedAt: {
-    //                 [Op.gt]: date
-    //             }
-    //         }
-    //     });
-    // }
-
 }

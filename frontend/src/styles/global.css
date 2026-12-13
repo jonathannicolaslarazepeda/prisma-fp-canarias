@@ -1,1 +1,19 @@
 @import "tailwindcss";
+
+/* PRISMA FP Canarias design tokens */
+@theme {
+  --color-primary: #31572c;
+  --color-ink: #25362c;
+  --color-canvas: #f7f8f3;
+
+  --font-sans: "Inter", sans-serif;
+
+  --radius-control: 6px;
+}
+
+/* Global application styles */
+@layer base {
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+  }
+}

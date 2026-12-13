@@ -12,6 +12,10 @@ module.exports = {
       tutor_id: {
         type: Sequelize.INTEGER.UNSIGNED,
         allowNull: false,
+        references: {
+          model: "users",
+          key: "id"
+        }
       },
       program_id: {
         type: Sequelize.INTEGER.UNSIGNED,

@@ -12,26 +12,26 @@ export interface StudentEnrollment {
 
 export const studentEnrollmentService = {
 
-    getAll: () => apiFetch<StudentEnrollment[]>('/students-enrollments', {
+    getAll: () => apiFetch<StudentEnrollment[]>('/student-enrollments', {
         headers: { 'Content-Type': 'application/json' },
         method: 'GET'
     }),
 
     create: (studentId: number, programId: number, academicYearId: number, enrollmentDate: string, graduationDate: string | null, status: string) =>
-        apiFetch<StudentEnrollment>('/students-enrollments', {
+        apiFetch<StudentEnrollment>('/student-enrollments', {
             headers: { 'Content-Type': 'application/json' },
             method: 'POST',
             body: JSON.stringify({ studentId, programId, academicYearId, enrollmentDate, graduationDate, status })
         }),
 
     update: (id: number, studentId: number, programId: number, academicYearId: number, enrollmentDate: string, graduationDate: string | null, status: string) =>
-        apiFetch<StudentEnrollment>(`/students-enrollments/${id}`, {
+        apiFetch<StudentEnrollment>(`/student-enrollments/${id}`, {
             headers: { 'Content-Type': 'application/json' },
             method: 'PUT',
             body: JSON.stringify({ studentId, programId, academicYearId, enrollmentDate, graduationDate, status })
         }),
 
-    remove: (id: number) => apiFetch<void>(`/students-enrollments/${id}`, {
+    remove: (id: number) => apiFetch<void>(`/student-enrollments/${id}`, {
         headers: { 'Content-Type': 'application/json' },
         method: 'DELETE'
     })

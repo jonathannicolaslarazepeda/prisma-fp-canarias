@@ -75,4 +75,18 @@ export class tutorAssignmentController {
       next(error);
     }
   }
+
+  // Return the available tutors for assignment forms.
+  static async getTutors(
+    req: Request,
+    res: Response,
+    next: NextFunction
+  ) {
+    try {
+      const tutors = await tutorAssignmentService.findTutors();
+      res.json(tutors);
+    } catch (error) {
+      next(error);
+    }
+  }
 }

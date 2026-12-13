@@ -1,30 +1,45 @@
 import type { ButtonHTMLAttributes } from 'react'
 
-interface ButtonProps
-    extends ButtonHTMLAttributes<HTMLButtonElement> {
-    variant?: 'primary' | 'secondary' | 'danger'
+// Extend the native HTML button attributes to support
+// properties such as onClick, disabled and type.
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  // Define the available button variants.
+  variant?: 'primary' | 'secondary'
 }
 
-const variants = {
-    primary: 'bg-blue-600 hover:bg-blue-700 text-white',
-    secondary: 'bg-gray-200 hover:bg-gray-300 text-gray-800',
-    danger: 'bg-red-600 hover:bg-red-700 text-white',
-}
-
-function Button({
-    variant = 'primary',
-    className = '',
-    children,
-    ...props
+// Reusable button component based on the PRISMA design system.
+export function Button({
+  children,
+  variant = 'primary',
+  type = 'button',
+  className = '',
+  ...props
 }: ButtonProps) {
-    const variantClasses = variants[variant] || ''
-    const combinedClasses = `${variantClasses} ${className}`.trim()
+  // Common Tailwind styles shared by all button variants.
+  // Includes size, spacing, typography and accessibility states.
+  const baseStyles =
+    'inline-flex min-h-11 items-center justify-center rounded-control px-5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
 
-    return (
-        <button className={combinedClasses} {...props}>
-            {children}
-        </button>
-    )
+  // Define the visual styles for each button variant.
+  const variants = {
+    // Primary button for main actions.
+    primary: 'bg-primary text-white hover:bg-primary/90',
+
+    // Secondary button for alternative actions.
+    secondary: 'border border-primary bg-white text-primary hover:bg-canvas',
+  }
+
+  // Render the button with its common styles, selected variant
+  // and any additional custom classes or HTML attributes.
+  return (
+    <button
+      type={type}
+      className={`${baseStyles} ${variants[variant]} ${className}`}
+      {...props}
+    >
+      {children}
+    </button>
+  )
 }
-
+// Maintain compatibility with existing default imports.
 export default Button

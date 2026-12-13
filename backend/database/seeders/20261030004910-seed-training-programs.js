@@ -38,7 +38,7 @@ module.exports = {
   async down(queryInterface, Sequelize) {
     await queryInterface.bulkDelete(
       'training_programs',
-      { id: 1, id: 2 },
+      { id: [1, 2] },
       {}
     );
   }
