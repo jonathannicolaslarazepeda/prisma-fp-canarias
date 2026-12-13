@@ -11,7 +11,7 @@ const includeRole = {
 const includeUser = {
   model: User,
   as: "user",
-  attributes: ["id", "name", "email"],
+  attributes: ["id", "firstName", "lastName", "email"],
 };
 
 export class RoleUserService {
@@ -21,7 +21,6 @@ export class RoleUserService {
       order: [["id", "ASC"]],
     });
   }
-
 
   static async findById(id: number) {
     return RoleUser.findByPk(id);
@@ -44,9 +43,12 @@ export class RoleUserService {
     roleID: number;
     userID: number;
   }) {
-    return RoleUser.create(data);
+    // Map API fields to Sequelize model attributes.
+    return RoleUser.create({
+      roleId: data.roleID,
+      userId: data.userID,
+    });
   }
-
 
   static async update(
     roleUser: RoleUser,
@@ -55,9 +57,16 @@ export class RoleUserService {
       userID?: number;
     }
   ) {
-    return roleUser.update(data);
+    // Preserve the existing API contract.
+    return roleUser.update({
+      ...(data.roleID !== undefined
+        ? { roleId: data.roleID }
+        : {}),
+      ...(data.userID !== undefined
+        ? { userId: data.userID }
+        : {}),
+    });
   }
-
 
   static async delete(roleUser: RoleUser) {
     await roleUser.destroy();

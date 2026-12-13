@@ -134,27 +134,4 @@ export class educationalCenterController {
     }
   }
 
-// async findModifiedAfter(req: Request, res: Response) {
-//     try {
-//         const date = new Date(String(req.params.date));
-
-//         if (Number.isNaN(date.getTime())) {
-//             return res.status(400).json({
-//                 message: "Invalid date"
-//             });
-//         }
-
-//         const records =
-//             await educationalCenterService.findModifiedAfter(date);
-
-//         return res.status(200).json(records);
-
-//     } catch (error) {
-//         return res.status(500).json({
-//             message: "Internal server error"
-//         });
-//     }
-// }
-
-
 }

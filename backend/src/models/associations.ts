@@ -184,4 +184,20 @@ export function defineAssociations() {
     studentEnrollment.belongsTo(academicYear, {
         foreignKey: "academicYearId", as: "academicYear"
     });
+
+        // User - Tutor Assignment (1:N)
+    User.hasMany(tutorAssignment, {
+        foreignKey: "tutorId", as: "tutorAssignments"
+    });
+    tutorAssignment.belongsTo(User, {
+        foreignKey: "tutorId", as: "tutor"
+    });
+
+    // Student - Student Enrollment (1:N)
+    Student.hasMany(studentEnrollment, {
+        foreignKey: "studentId", as: "studentEnrollments"
+    });
+    studentEnrollment.belongsTo(Student, {
+        foreignKey: "studentId", as: "student"
+    });
 };
