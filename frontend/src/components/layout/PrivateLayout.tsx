@@ -12,6 +12,7 @@ interface PrivateLayoutProps {
   onLogout: () => void
   activeSection: Section
   onNavigate: (section: Section) => void
+  isAdministrator?: boolean
 }
 
 // Shared layout for authenticated users.
@@ -21,6 +22,7 @@ export default function PrivateLayout({
   onLogout,
   activeSection,
   onNavigate,
+  isAdministrator = false,
 }: PrivateLayoutProps) {
   return (
     <div className="flex min-h-screen flex-col bg-canvas">
@@ -49,6 +51,7 @@ export default function PrivateLayout({
       <Navigation
         activeSection={activeSection}
         onNavigate={onNavigate}
+      isAdministrator={isAdministrator}
       />
 
       {/* Main page content */}

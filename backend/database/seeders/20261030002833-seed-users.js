@@ -29,6 +29,30 @@ module.exports = {
         locked_until: null,
         created_at: now,
         updated_at: now
+      },
+      {
+        id: 3,
+        first_name: 'Seimour',
+        last_name: 'Skinner',
+        email: 'tutor@example.com',
+        password_hash: await bcrypt.hash('password123', 12),
+        is_active: true,
+        failed_login_attempts: 0,
+        locked_until: null,
+        created_at: now,
+        updated_at: now
+      },
+      {
+        id: 4,
+        first_name: 'Director',
+        last_name: 'Chalmers',
+        email: 'director@example.com',
+        password_hash: await bcrypt.hash('password123', 12),
+        is_active: true,
+        failed_login_attempts: 0,
+        locked_until: null,
+        created_at: now,
+        updated_at: now
       }
     ]);
 
@@ -45,6 +69,6 @@ module.exports = {
   },
 
   async down(queryInterface, Sequelize) {
-    await queryInterface.bulkDelete('users', { id: [1, 2] });
+    await queryInterface.bulkDelete('users', { id: [1, 2, 3, 4] });
   }
 };

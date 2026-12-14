@@ -17,7 +17,7 @@ export class AuthService {
       where: { email }
     });
 
-    if (!user) {
+    if (!user || !user.isActive || !user.passwordHash) {
       return null;
     }
 

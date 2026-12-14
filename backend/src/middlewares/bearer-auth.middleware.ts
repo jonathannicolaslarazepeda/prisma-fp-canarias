@@ -37,8 +37,8 @@ export async function bearerAuth(
     const payload = decoded as JwtPayload;
     const user = await User.findByPk(payload.sub);
 
-    if (!user) {
-      res.status(401).json({ message: "User not found" });
+    if (!user || !user.isActive) {
+      res.status(401).json({ message: "User account is inactive or unavailable" });
       return;
     }
 
