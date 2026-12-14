@@ -443,3 +443,43 @@ The backend `package.json` declares the **ISC** license. Refer to the repository
 
 Thanks to the entire Prisma FP Canarias team and to Tiburcio Cruz Ravelo for his collaboration and guidance.
 
+
+
+## Administración de usuarios
+
+El menú **Administrador** se muestra a las cuentas que tienen el rol `Administrator IT`.
+Desde esta sección se pueden invitar usuarios indicando únicamente el correo electrónico,
+editar el perfil y el rol, y desactivar o reactivar cuentas. Los usuarios invitados reciben
+un enlace de activación de un solo uso, válido durante 24 horas, para completar nombre,
+apellidos y contraseña.
+
+Los cambios de cuenta, las invitaciones, la activación, los cambios de rol y los cambios de
+estado se guardan en `audit_logs`. La desactivación también invalida el acceso de los tokens
+JWT existentes en la siguiente petición protegida.
+
+### Configuración del correo
+
+El envío se realiza mediante la API de Resend. Configura estas variables en `backend/.env`
+(o en el entorno de despliegue):
+
+```dotenv
+RESEND_API_KEY=re_xxxxxxxxx
+MAIL_FROM=PRISMA FP Canarias <no-reply@tu-dominio-verificado.es>
+FRONTEND_URL=https://tu-frontend.example
+```
+
+En desarrollo, si no se configuran `RESEND_API_KEY` y `MAIL_FROM`, el enlace de activación
+se muestra en la consola del backend. En producción, el envío de correo es obligatorio y
+la creación de la invitación se revierte si falla el envío.
+
+### Aplicar la migración
+
+Después de actualizar el código, ejecuta:
+
+```bash
+cd backend
+npm run db:migrate
+```
+
+La migración permite que las cuentas pendientes de activación no tengan todavía nombre,
+apellidos ni contraseña. Los usuarios existentes conservan sus datos.

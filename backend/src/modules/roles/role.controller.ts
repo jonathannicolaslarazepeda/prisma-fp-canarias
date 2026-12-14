@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from "express";
 
 import { RoleService } from "./role.service.js";
+import { AuditLog } from "../audit-logs/audit-log.model.js";
 
 export class RoleController {
 
@@ -63,11 +64,12 @@ export class RoleController {
         return;
       }
 
-      const role = await RoleService.create({
-        name,
-        description
-      });
-
+      const role = await RoleService.create({ name, description });
+      await AuditLog.create({
+        userId: res.locals.authUser.user.id, action: "ROLE_CREATED",
+        entityType: "role", entityId: role.id, previousValues: null,
+        newValues: { name, description } as any
+      } as any);
       res.status(201).json(role);
 
     } catch (error) {
@@ -94,11 +96,13 @@ export class RoleController {
         return;
       }
 
-      const updatedRole = await RoleService.update(
-        role,
-        req.body
-      );
-
+      const previousValues = { name: role.name, description: role.description };
+      const updatedRole = await RoleService.update(role, req.body);
+      await AuditLog.create({
+        userId: res.locals.authUser.user.id, action: "ROLE_UPDATED",
+        entityType: "role", entityId: role.id, previousValues: previousValues as any,
+        newValues: { name: updatedRole.name, description: updatedRole.description } as any
+      } as any);
       res.json(updatedRole);
 
     } catch (error) {
@@ -124,8 +128,13 @@ export class RoleController {
 
         return;
       }
+      await AuditLog.create({
+        userId: res.locals.authUser.user.id, action: "ROLE_DELETED",
+        entityType: "role", entityId: role.id,
+        previousValues: { name: role.name, description: role.description } as any,
+        newValues: null
+      } as any);
       await RoleService.delete(role);
-
       res.status(204).send();
 
     } catch (error) {

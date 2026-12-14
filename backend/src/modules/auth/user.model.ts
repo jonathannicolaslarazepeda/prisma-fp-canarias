@@ -16,9 +16,9 @@ export class User extends Model<
 
   declare id: CreationOptional<number>;
   declare email: string;
-  declare passwordHash: string;
-  declare firstName: string;
-  declare lastName: string;
+  declare passwordHash: string | null;
+  declare firstName: string | null;
+  declare lastName: string | null;
   declare isActive: CreationOptional<boolean>;
   declare failedLoginAttempts: CreationOptional<number>;
   declare lockedUntil: CreationOptional<Date | null>;
@@ -45,23 +45,23 @@ User.init(
 
     passwordHash: {
       type: DataTypes.STRING(255),
-      allowNull: false,
+      allowNull: true,
     },
 
     firstName: {
       type: DataTypes.STRING(100),
-      allowNull: false,
+      allowNull: true,
     },
 
     lastName: {
       type: DataTypes.STRING(100),
-      allowNull: false,
+      allowNull: true,
     },
 
     isActive: {
       type: DataTypes.BOOLEAN,
-      allowNull: true,
-      defaultValue: true,
+      allowNull: false,
+      defaultValue: false,
     },
 
     failedLoginAttempts: {
