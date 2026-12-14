@@ -91,7 +91,9 @@ export class SurveyService {
       .map((invitation) => invitation.id);
 
     const answers = await SurveyAnswer.findAll({
-      where: { invitationId: invitationIds, answerValue: { [Op.ne]: null } },
+      where: {
+        invitationId: invitationIds,
+      },
       attributes: ["questionId", "answerValue"],
     });
 

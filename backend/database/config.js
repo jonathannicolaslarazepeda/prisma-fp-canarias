@@ -25,8 +25,8 @@ function getConfig(environment) {
   };
 }
 
+const environment = process.env.NODE_ENV || "development";
+
 module.exports = {
-  development: getConfig("development"),
-  test: getConfig("test"),
-  production: getConfig("production")
+  [environment]: getConfig(environment)
 };

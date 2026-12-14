@@ -10,7 +10,7 @@ module.exports = {
         primaryKey: true,
       },
       name: {
-        type: Sequelize.STRING(250),
+        type: Sequelize.STRING(255),
         allowNull: false,
         unique: true,
       },

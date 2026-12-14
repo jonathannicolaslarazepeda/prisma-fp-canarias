@@ -102,7 +102,7 @@ export class EmploymentRecordService {
       attributes: ["graduationDate"],
       order: [["graduationDate", "ASC"]],
     });
-    if (!enrollment) return null;
+    if (!enrollment || enrollment.graduationDate === null) return null;
 
     const graduationDate = toDateOnly(enrollment.graduationDate);
 
