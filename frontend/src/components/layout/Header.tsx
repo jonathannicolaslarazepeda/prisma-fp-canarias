@@ -11,7 +11,7 @@ export default function Header() {
 
         {/* Educational institution logo */}
         <img
-          src="/images/felo-monzon-logo.png"
+          src=" images/felo-monzon-logo.png"
           alt="CIFP Felo Monzón Grau-Bassas"
           className="h-16 w-auto object-contain"
         />

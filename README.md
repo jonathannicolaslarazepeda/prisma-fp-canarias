@@ -445,22 +445,18 @@ Thanks to the entire Prisma FP Canarias team and to Tiburcio Cruz Ravelo for his
 
 
 
-## Administración de usuarios
+## User Administration
 
-El menú **Administrador** se muestra a las cuentas que tienen el rol `Administrator IT`.
-Desde esta sección se pueden invitar usuarios indicando únicamente el correo electrónico,
-editar el perfil y el rol, y desactivar o reactivar cuentas. Los usuarios invitados reciben
-un enlace de activación de un solo uso, válido durante 24 horas, para completar nombre,
-apellidos y contraseña.
+The **Administrator** menu is displayed to accounts with the `Administrator IT` role.
 
-Los cambios de cuenta, las invitaciones, la activación, los cambios de rol y los cambios de
-estado se guardan en `audit_logs`. La desactivación también invalida el acceso de los tokens
-JWT existentes en la siguiente petición protegida.
+From this section, administrators can invite users by providing only their email address, edit user profiles and roles, and deactivate or reactivate accounts. Invited users receive a single-use activation link, valid for 24 hours, to complete their first name, last name, and password.
 
-### Configuración del correo
+Account changes, invitations, activations, role changes, and status changes are recorded in `audit_logs`. Deactivation also invalidates access for existing JWT tokens on the next protected request.
 
-El envío se realiza mediante la API de Resend. Configura estas variables en `backend/.env`
-(o en el entorno de despliegue):
+### Email Configuration
+
+Emails are sent through the Resend API. Configure the following environment variables in `backend/.env` (or in the deployment environment):
+
 
 ```dotenv
 RESEND_API_KEY=re_xxxxxxxxx
@@ -468,18 +464,17 @@ MAIL_FROM=PRISMA FP Canarias <no-reply@tu-dominio-verificado.es>
 FRONTEND_URL=https://tu-frontend.example
 ```
 
-En desarrollo, si no se configuran `RESEND_API_KEY` y `MAIL_FROM`, el enlace de activación
-se muestra en la consola del backend. En producción, el envío de correo es obligatorio y
-la creación de la invitación se revierte si falla el envío.
+In development, if RESEND_API_KEY and MAIL_FROM are not configured, the activation link is displayed in the backend console.
 
-### Aplicar la migración
+In production, email delivery is mandatory, and the invitation creation process is rolled back if the email cannot be sent.
 
-Después de actualizar el código, ejecuta:
+### Applying the Migration
+
+After updating the code, run:
 
 ```bash
 cd backend
 npm run db:migrate
 ```
 
-La migración permite que las cuentas pendientes de activación no tengan todavía nombre,
-apellidos ni contraseña. Los usuarios existentes conservan sus datos.
+The migration allows accounts pending activation to exist without a first name, last name, or password. Existing users retain their current data.
