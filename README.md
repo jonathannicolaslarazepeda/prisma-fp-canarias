@@ -344,6 +344,48 @@ Manages student information, skills, interests, consents, and consent requests, 
 | `consent-request:update` | ✅ | ❌ | ❌ | ✅* |
 | `consent-request:delete` | ✅ | ❌ | ❌ | ❌ |
 
+### Companies, Internships, Employment Records and Surveys - Daniel Rodríguez Yim
+
+Manages internship companies, student internships (including whether the student was later hired by that company), employment records and graduate surveys (questions, invitations and answers), defining access permissions for each user role.
+
+| Permission | Administrator IT | User | Tutor | Administrator College |
+|---|:---:|:---:|:---:|:---:|
+| `company:read` | ✅ | ❌ | ✅ | ❌ |
+| `company:create` | ✅ | ❌ | ✅ | ❌ |
+| `company:update` | ✅ | ❌ | ✅ | ❌ |
+| `company:delete` | ✅ | ❌ | ❌ | ❌ |
+| `internship:read` | ✅ | ❌ | ✅* | ❌ |
+| `internship:create` | ✅ | ❌ | ✅* | ❌ |
+| `internship:update` | ✅ | ❌ | ✅* | ❌ |
+| `internship:delete` | ✅ | ❌ | ❌ | ❌ |
+| `internship:stats` | ✅ | ❌ | ❌ | ✅ |
+| `employment-record:read` | ✅ | ❌ | ✅* | ❌ |
+| `employment-record:create` | ✅ | ❌ | ✅* | ❌ |
+| `employment-record:update` | ✅ | ❌ | ✅* | ❌ |
+| `employment-record:delete` | ✅ | ❌ | ❌ | ❌ |
+| `survey:read` | ✅ | ❌ | ❌ | ✅ |
+| `survey:create` | ✅ | ❌ | ❌ | ❌ |
+| `survey:update` | ✅ | ❌ | ❌ | ❌ |
+| `survey:delete` | ✅ | ❌ | ❌ | ❌ |
+| `survey-question:read` | ✅ | ❌ | ❌ | ✅ |
+| `survey-question:create` | ✅ | ❌ | ❌ | ❌ |
+| `survey-question:update` | ✅ | ❌ | ❌ | ❌ |
+| `survey-question:delete` | ✅ | ❌ | ❌ | ❌ |
+| `survey-invitation:read` | ✅ | ❌ | ❌ | ✅ |
+| `survey-invitation:create` | ✅ | ❌ | ❌ | ✅ |
+| `survey-invitation:update` | ✅ | ❌ | ❌ | ❌ |
+| `survey-invitation:delete` | ✅ | ❌ | ❌ | ❌ |
+| `survey-answer:read` | ✅ | ❌ | ❌ | ✅ |
+| `survey-answer:create` | ✅ | ❌ | ❌ | ❌ |
+| `survey-answer:update` | ✅ | ❌ | ❌ | ❌ |
+| `survey-answer:delete` | ✅ | ❌ | ❌ | ❌ |
+
+\* Only for students in the tutor's assigned cycles (HU-04). This is enforced in code through TutorAssignment, not by the permission itself.
+
+`internship:stats` protects `GET /internships/hiring-rate` (HU-10 indicator). `survey:read` also covers `GET /surveys/active` and `GET /surveys/:id/summary`, and `survey-invitation:create` covers `POST /survey-invitations/batch` (sending survey links).
+
+Graduates answer surveys through two public routes that need no permission or login: `GET /survey-invitations/token/:token` and `POST /survey-answers/token/:token`. The token in the link is their only credential.
+
 
 ## Running the Tests
 
